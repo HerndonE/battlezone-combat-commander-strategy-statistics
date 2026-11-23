@@ -14204,6 +14204,282 @@
 						"F9bomber"
 					]
 				}
+			},
+			"11.17.26": {
+				"XMAS-Overlook": {
+					"date": "11.17.26",
+					"map": "XMAS-Overlook",
+					"commanders": "DraconisMarch vs Muerte",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Muerte",
+					"time": "9:43",
+					"teamOne": [
+						"DD",
+						"VTrider",
+						"Darkvale",
+						"Sev"
+					],
+					"teamTwo": [
+						"F9bomber",
+						"HappyOtter",
+						"SaggiSponge",
+						"Monkey"
+					]
+				},
+				"Strategy Arena": {
+					"date": "11.17.26",
+					"map": "Strategy Arena",
+					"commanders": "F9bomber vs Muerte",
+					"factions": "[I.S.D.F, Hadean]",
+					"winningFaction": "I.S.D.F",
+					"winner": "F9bomber",
+					"time": "11:20",
+					"teamOne": [
+						"DD",
+						"VTrider",
+						"Darkvale",
+						"DraconisMarch"
+					],
+					"teamTwo": [
+						"HappyOtter",
+						"SaggiSponge",
+						"Monkey",
+						"Sev"
+					]
+				},
+				"XMAS-Giza": {
+					"date": "11.17.26",
+					"map": "XMAS-Giza",
+					"commanders": "Sev vs Muerte",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Sev",
+					"time": "10:27",
+					"teamOne": [
+						"DD",
+						"VTrider",
+						"HappyOtter",
+						"DraconisMarch"
+					],
+					"teamTwo": [
+						"F9bomber",
+						"SaggiSponge",
+						"Monkey",
+						"Darkvale"
+					]
+				},
+				"Oasis": {
+					"date": "11.17.26",
+					"map": "Oasis",
+					"commanders": "Darkvale vs Muerte",
+					"factions": "[Scion, Scion]",
+					"winningFaction": "Scion",
+					"winner": "Darkvale",
+					"time": "19:02",
+					"teamOne": [
+						"HappyOtter",
+						"Econchump",
+						"VTrider",
+						"DraconisMarch"
+					],
+					"teamTwo": [
+						"F9bomber",
+						"SaggiSponge",
+						"Monkey",
+						"DD"
+					]
+				}
+			},
+			"11.19.26": {
+				"Quagmire": {
+					"date": "11.19.26",
+					"map": "Quagmire",
+					"commanders": "DraconisMarch vs Muerte",
+					"factions": "[I.S.D.F, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "7:23",
+					"teamOne": [
+						"Vivify",
+						"DD",
+						"Judgeguns",
+						"F9bomber"
+					],
+					"teamTwo": [
+						"Darkvale",
+						"SaggiSponge",
+						"Nomad",
+						"HappyOtter"
+					]
+				},
+				"Throbbing Gristle": {
+					"date": "11.19.26",
+					"map": "Throbbing Gristle",
+					"commanders": "DraconisMarch vs Muerte",
+					"factions": "[I.S.D.F, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "1:53",
+					"teamOne": [
+						"Vivify",
+						"DD",
+						"Judgeguns",
+						"F9bomber"
+					],
+					"teamTwo": [
+						"Darkvale",
+						"SaggiSponge",
+						"Nomad",
+						"HappyOtter"
+					]
+				},
+				"Mojave": {
+					"date": "11.19.26",
+					"map": "Mojave",
+					"commanders": "DraconisMarch vs Muerte",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Muerte",
+					"time": "2:35",
+					"teamOne": [
+						"Vivify",
+						"DD",
+						"Judgeguns",
+						"F9bomber"
+					],
+					"teamTwo": [
+						"Darkvale",
+						"SaggiSponge",
+						"Nomad",
+						"HappyOtter"
+					]
+				},
+				"Mojave_1": {
+					"date": "11.19.26",
+					"map": "Mojave",
+					"commanders": "F9bomber vs Muerte",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Muerte",
+					"time": "12:08",
+					"teamOne": [
+						"Vivify",
+						"DD",
+						"SaggiSponge",
+						"Judgeguns"
+					],
+					"teamTwo": [
+						"DraconisMarch",
+						"Darkvale",
+						"Nomad",
+						"HappyOtter"
+					]
+				},
+				"Haven": {
+					"date": "11.19.26",
+					"map": "Haven",
+					"commanders": "F9bomber vs Muerte",
+					"factions": "[Hadean, Scion]",
+					"winningFaction": "Hadean",
+					"winner": "F9bomber",
+					"time": "18:45",
+					"teamOne": [
+						"Vivify",
+						"DD",
+						"Judgeguns",
+						"HappyOtter"
+					],
+					"teamTwo": [
+						"DraconisMarch",
+						"Darkvale",
+						"SaggiSponge",
+						"Nomad"
+					]
+				},
+				"Quagmire_1": {
+					"date": "11.19.26",
+					"map": "Quagmire",
+					"commanders": "F9bomber vs Muerte",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "F9bomber",
+					"time": "10:21",
+					"teamOne": [
+						"Vivify",
+						"SaggiSponge",
+						"VTrider",
+						"Judgeguns"
+					],
+					"teamTwo": [
+						"DraconisMarch",
+						"Darkvale",
+						"Nomad",
+						"HappyOtter"
+					]
+				}
+			},
+			"11.20.26": {
+				"Excavation": {
+					"date": "11.20.26",
+					"map": "Excavation",
+					"commanders": "Econchump vs Muerte",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Econchump",
+					"time": "24:07",
+					"teamOne": [
+						"F9bomber",
+						"SaggiSponge",
+						"Judgeguns"
+					],
+					"teamTwo": [
+						"VTrider",
+						"Monkey"
+					]
+				},
+				"Europa Night": {
+					"date": "11.20.26",
+					"map": "Europa Night",
+					"commanders": "Econchump vs Muerte",
+					"factions": "[I.S.D.F, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "15:04",
+					"teamOne": [
+						"sev_brb",
+						"SaggiSponge",
+						"Monkey"
+					],
+					"teamTwo": [
+						"VTrider",
+						"Judgeguns",
+						"F9bomber"
+					]
+				}
+			},
+			"11.21.26": {
+				"Remnant": {
+					"date": "11.21.26",
+					"map": "Remnant",
+					"commanders": "Econchump vs Nomad",
+					"factions": "[I.S.D.F, Hadean]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Econchump",
+					"time": "8:21",
+					"teamOne": [
+						"DD",
+						"Vivify",
+						"F9bomber",
+						"DraconisMarch"
+					],
+					"teamTwo": [
+						"Judgeguns",
+						"VTrider",
+						"Darkvale",
+						"SaggiSponge"
+					]
+				}
 			}
 		}
 	}
