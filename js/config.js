@@ -97,9 +97,9 @@ export const GRAPH_POPERTIES = {
 };
 
 export const FACTIONICONS = {
-  "i.s.d.f": "/assets/images/ISDF-Logo.png",
-  scion: "/assets/images/Scion-Logo.png",
-  hadean: "/assets/images/Hadean-Logo.png",
+  "i.s.d.f": "/assets/images/ISDF-Logo.svg",
+  scion: "/assets/images/Scion-Logo.svg",
+  hadean: "/assets/images/Hadean-Logo.svg",
 };
 
 // "Last Updated" in the navbar, shown in the viewer's own time zone.

@@ -1,4 +1,5 @@
 import { MODE } from "../config.js";
+import { cleanRoster, esc, factionIcon, splitMatch } from "./matchData.js";
 function extractRows(json) {
   const rows = [];
   for (const year in json) {
@@ -41,6 +42,12 @@ function extractRows(json) {
 let rows = [];
 let filteredRows = [];
 
+const PAGE_SIZE = 50;
+let shown = PAGE_SIZE;
+
+const $ = (id) => document.getElementById(id);
+
+
 fetch("../data/data.json")
   .then((response) => {
     if (!response.ok) throw new Error("Failed to load JSON file");
@@ -48,19 +55,34 @@ fetch("../data/data.json")
   })
   .then((data) => {
     rows = extractRows(data?.[MODE] || {});
+    rows.forEach(addDerived);
     loadFilters();
-    document.getElementById("yearFilter").disabled = false;
-    document.getElementById("monthFilter").disabled = false;
-    renderTable();
+    ["yearFilter", "monthFilter", "personFilter"].forEach((id) => ($(id).disabled = false));
+    refresh();
   })
   .catch((err) => console.error(err));
 
-function colorFaction(str) {
-  if (!str) return "";
-  return str
-    .replace(/I\.S\.D\.F/gi, `<span class="faction-ISDF">I.S.D.F</span>`)
-    .replace(/Scion/gi, `<span class="faction-Scion">Scion</span>`)
-    .replace(/Hadean/gi, `<span class="faction-Hadean">Hadean</span>`);
+// Split "A vs B" / "[F1, F2]" once per game, so rendering and filtering are
+// cheap. Team One plays for the first commander, Team Two for the second.
+function addDerived(r) {
+  const { cmdA, cmdB, facA, facB } = splitMatch(r);
+  r.sides = [
+    { cmd: cmdA, faction: facA, roster: cleanRoster(r.teams.teamOne), stragglers: cleanRoster(r.teams.teamOneStraggler) },
+    { cmd: cmdB, faction: facB, roster: cleanRoster(r.teams.teamTwo), stragglers: cleanRoster(r.teams.teamTwoStraggler) },
+  ];
+  r.people = new Set(r.sides.flatMap((s) => [s.cmd, ...s.roster, ...s.stragglers]));
+
+  // Match the winner by name (ignoring stray spaces); if the data names a
+  // faction instead, use the side that played it (when only one side did).
+  const winner = String(r.winner || "").trim();
+  r.winnerIndex = r.sides.findIndex((s) => s.cmd === winner);
+  if (r.winnerIndex === -1 && facA !== facB) {
+    r.winnerIndex = r.sides.findIndex((s) => s.faction === winner);
+  }
+  r.winnerSide = r.sides[r.winnerIndex] || null;
+  r.searchText = [r.map, r.commanders, r.factions, r.winner, r.comment, ...r.people]
+    .join(" ")
+    .toLowerCase();
 }
 
 const monthOrder = {
@@ -88,8 +110,10 @@ function dateValue(r) {
   return year * 10000 + month * 100 + day;
 }
 
+const byText = (a, b) => a.localeCompare(b, undefined, { sensitivity: "base" });
+
 function sortRows(list) {
-  const desc = document.getElementById("sortOrder").value === "desc";
+  const desc = $("sortOrder").value === "desc";
   return list.sort((a, b) => {
     const diff = dateValue(a) - dateValue(b);
     // Games share a date, so fall back to the order they appear in the data.
@@ -98,20 +122,22 @@ function sortRows(list) {
 }
 
 function loadFilters() {
-  const yearDropdown = document.getElementById("yearFilter");
-  const monthDropdown = document.getElementById("monthFilter");
-
   const years = [...new Set(rows.map((r) => r.year))].sort();
-  yearDropdown.innerHTML =
+  $("yearFilter").innerHTML =
     `<option value="">All Years</option>` +
     years.map((y) => `<option value="${y}">${y}</option>`).join("");
 
-  monthDropdown.innerHTML = `<option value="">All Months</option>`;
+  $("monthFilter").innerHTML = `<option value="">All Months</option>`;
+
+  const people = [...new Set(rows.flatMap((r) => [...r.people]))].sort(byText);
+  $("personFilter").innerHTML =
+    `<option value="">All Commanders &amp; Players</option>` +
+    people.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
 }
 
 function updateMonths() {
-  const year = document.getElementById("yearFilter").value;
-  const monthDropdown = document.getElementById("monthFilter");
+  const year = $("yearFilter").value;
+  const monthDropdown = $("monthFilter");
 
   if (!year) {
     monthDropdown.innerHTML = `<option value="">All Months</option>`;
@@ -129,75 +155,97 @@ function updateMonths() {
     months.map((m) => `<option value="${m}">${m}</option>`).join("");
 }
 
-function renderTable() {
-  const body = document.getElementById("tableBody");
-  body.innerHTML = "";
 
-  const yearFilter = document.getElementById("yearFilter").value;
-  const monthFilter = document.getElementById("monthFilter").value;
-
-  const search = document.getElementById("search").value.toLowerCase();
-
-  filteredRows = rows.filter(
-    (r) =>
-      (!yearFilter || r.year === yearFilter) &&
-      (!monthFilter || r.month === monthFilter) &&
-      (r.map.toLowerCase().includes(search) ||
-        r.winner.toLowerCase().includes(search) ||
-        r.commanders.toLowerCase().includes(search) ||
-        r.factions.toLowerCase().includes(search)),
-  );
-
-  sortRows(filteredRows);
-
-  filteredRows.forEach((r) => {
-    const tr = document.createElement("tr");
-    const summary = r.stats?.game_summary;
-    const SHOW_STATS = false;
-    tr.innerHTML = `
-            <td>${r.date}</td>
-            <td>${r.map}</td>
-            <td>${r.commanders}</td>
-            <td>${colorFaction(r.factions)}</td>
-            <td>${r.winner}</td>
-            <td>${colorFaction(r.winningFaction)}</td>
-            <td>${r.time}</td>
-            <td>
-                <strong>Team One:</strong> ${r.teams.teamOne.join(", ")}<br>
-                <strong>Team Two:</strong> ${r.teams.teamTwo.join(", ")}<br>
-                ${
-                  r.teams.teamOneStraggler.length
-                    ? `<strong>Straggler 1:</strong> ${r.teams.teamOneStraggler.join(
-                        ", ",
-                      )}<br>`
-                    : ""
-                }
-                ${
-                  r.teams.teamTwoStraggler.length
-                    ? `<strong>Straggler 2:</strong> ${r.teams.teamTwoStraggler.join(
-                        ", ",
-                      )}<br>`
-                    : ""
-                }
-                ${
-                  r.comment
-                    ? `<em style="color:#ccc">Note: ${r.comment}</em>`
-                    : ""
-                }
-            </td>
-
-        `;
-    body.appendChild(tr);
-  });
+function commanderCell(side, won) {
+  return `
+    <td class="mh-team${won ? " mh-won" : ""}">
+      <span class="mh-cmd">${factionIcon(side.faction, "faction-icon-sm")}${esc(side.cmd)}</span>
+    </td>`;
 }
 
-document.getElementById("yearFilter").onchange = () => {
+function rosterCell(side) {
+  const list = side.roster.map(esc).join(", ") || "&mdash;";
+  const extra = side.stragglers.length
+    ? `<div class="mh-straggler">Straggler: ${side.stragglers.map(esc).join(", ")}</div>`
+    : "";
+  return `<td class="mh-roster">${list}${extra}</td>`;
+}
+
+function gameRow(r) {
+  const w = r.winnerSide;
+  return `
+    <tr class="mh-game">
+      <td class="mh-date">${esc(r.date)}</td>
+      <td class="mh-map">
+        ${esc(r.map)}
+        ${r.comment ? `<div class="mh-note">Note: ${esc(r.comment)}</div>` : ""}
+      </td>
+      ${commanderCell(r.sides[0], r.winnerIndex === 0)}
+      ${commanderCell(r.sides[1], r.winnerIndex === 1)}
+      <td class="mh-winner">
+        ${w ? `<span class="mh-cmd">${factionIcon(w.faction, "faction-icon-sm")}${esc(w.cmd)}</span>` : "&mdash;"}
+      </td>
+      ${rosterCell(r.sides[0])}
+      ${rosterCell(r.sides[1])}
+      <td class="mh-time">${esc(r.time) || "&mdash;"}</td>
+    </tr>`;
+}
+
+function applyFilters() {
+  const year = $("yearFilter").value;
+  const month = $("monthFilter").value;
+  const person = $("personFilter").value;
+  const search = $("search").value.trim().toLowerCase();
+
+  filteredRows = sortRows(
+    rows.filter(
+      (r) =>
+        (!year || r.year === year) &&
+        (!month || r.month === month) &&
+        (!person || r.people.has(person)) &&
+        (!search || r.searchText.includes(search)),
+    ),
+  );
+}
+
+const COLUMNS = 8;
+
+function renderTable() {
+  const visible = filteredRows.slice(0, shown);
+  $("tableBody").innerHTML =
+    visible.map(gameRow).join("") ||
+    `<tr><td colspan="${COLUMNS}" class="mh-empty">No games match these filters.</td></tr>`;
+
+  const total = filteredRows.length;
+  $("mh-count").textContent = total
+    ? `Showing ${visible.length.toLocaleString()} of ${total.toLocaleString()} game${total === 1 ? "" : "s"}`
+    : "";
+  $("mh-paging").hidden = visible.length >= total;
+}
+
+// Any filter change starts again from the first page.
+function refresh() {
+  shown = PAGE_SIZE;
+  applyFilters();
+  renderTable();
+}
+
+$("yearFilter").onchange = () => {
   updateMonths();
+  refresh();
+};
+$("monthFilter").onchange = refresh;
+$("personFilter").onchange = refresh;
+$("sortOrder").onchange = refresh;
+$("search").oninput = refresh;
+$("mh-more").onclick = () => {
+  shown += PAGE_SIZE;
   renderTable();
 };
-document.getElementById("monthFilter").onchange = renderTable;
-document.getElementById("sortOrder").onchange = renderTable;
-document.getElementById("search").oninput = renderTable;
+$("mh-all").onclick = () => {
+  shown = Infinity;
+  renderTable();
+};
 
 // Export filtered rows to Excel (.xlsx) using SheetJS
 function exportToExcel() {

@@ -1,4 +1,4 @@
-import * as THREE from "https://unpkg.com/three@0.161.0/build/three.module.js";
+import * as THREE from "https://unpkg.com/three@0.161.0/build/three.module.min.js";
 import { THEME } from "./js/config.js";
 
 const clock = new THREE.Clock();
@@ -25,7 +25,7 @@ scene.background = new THREE.Color(THEME.background);
 
 // Smoke texture
 const smokeTexture = new THREE.TextureLoader().load(
-  "https://s3-us-west-2.amazonaws.com/s.cdpn.io/95637/Smoke-Element.png"
+  new URL("./assets/images/Smoke-Element.png", import.meta.url).href // self-hosted (was a CodePen asset)
 );
 
 // Use MeshBasicMaterial instead of Lambert for performance

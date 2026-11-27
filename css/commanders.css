@@ -127,12 +127,19 @@
   z-index: 99999;
 }
 
+/* Freeze the page behind an open profile modal */
+html.modal-open,
+html.modal-open body {
+  overflow: hidden;
+}
+
 .global-modal-content {
   position: relative;
   width: 95%;
   max-width: 1200px;
   max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain; /* don't pass scrolling through to the page */
   background: linear-gradient(135deg, #1a1a1a, #292929);
   border-radius: 20px;
   padding: 30px;
@@ -162,7 +169,8 @@
 
 /* ---------- Card: details button ---------- */
 #commander-card-container .card,
-#player-card-container .card {
+#player-card-container .card,
+#map-card-container .card {
   cursor: pointer;
 }
 
@@ -224,14 +232,14 @@
   margin-bottom: 0;
 }
 
+/* Export / copy buttons sit in the header, top right next to the close X */
 .cmd-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 28px;
-  padding-top: 16px;
-  border-top: 1px solid var(--cmd-line);
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .cmd-actions button,
@@ -253,9 +261,16 @@
   border-color: var(--cmd-accent);
 }
 
+/* Message drops below the buttons so they don't shift when it appears */
 .cmd-copy-msg {
+  flex-basis: 100%;
+  text-align: right;
   font-size: 13px;
   color: var(--cmd-ink-2);
+}
+
+.cmd-copy-msg:empty {
+  display: none;
 }
 
 /* Stat tiles */
@@ -601,6 +616,10 @@
     gap: 6px;
   }
 
+  .cmd-actions {
+    flex-basis: 100%;
+  }
+
   .cmd-actions button {
     flex: 1 1 auto;
   }
@@ -609,6 +628,7 @@
 /* ---------- Visible scrollbars (modal + opponent/map lists) ---------- */
 .cmd-modal,
 .cmd-list {
+  overscroll-behavior: contain;
   scrollbar-width: auto;
   scrollbar-color: var(--color-primary) #1a1a1a; /* Firefox: thumb track */
 }

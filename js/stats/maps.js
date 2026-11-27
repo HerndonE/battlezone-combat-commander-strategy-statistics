@@ -1,4 +1,22 @@
 import { CONFIG, FACTIONICONS, FACTION_COLORS, MODE } from "../config.js";
+import {
+  activityStatus,
+  bump,
+  buildQuarterRange,
+  esc,
+  fmtDate,
+  forEachMatch,
+  openProfile,
+  parseDate,
+  quarterKeyOf,
+  splitMatch,
+  topRows,
+} from "./profileModal.js";
+
+/* ==========================================================================
+ * Maps tab: a short card per map (name + favored faction); "Map Details"
+ * opens the shared profile modal (profileModal.js).
+ * ========================================================================== */
 
 function formatPercent(value) {
   return (value * 100).toFixed(1) + "%";
@@ -90,33 +108,152 @@ function createCard(mapName, map) {
   div.className = "card active";
 
   div.innerHTML = `
-    <div class="name">${mapName}</div>
-
-    <div class="stat"><span class="label">Author:</span> ${map.author}</div>
-    <div class="stat"><span class="label">Total Games:</span> ${map.totalGames}</div>
-    <div class="stat"><span class="label">Base to Base:</span> ${map.basetoBase}</div>
-    <div class="stat"><span class="label">Map Size:</span> ${map.mapSize}</div>
-    <div class="stat"><span class="label">Pools:</span> ${map.pools}</div>
-
-    <div class="section-title">Factions</div>
-    ${sortFactions(map.factions)
-      .map(
-        ([name, f]) => `
-      <div class="stat">
-        <span class="label">${name}</span><br>
-        Games: ${f.games} |
-        Wins: ${f.wins} |
-        WR: ${formatPercent(f.winRate)}
-      </div>
-    `,
-      )
-      .join("")}
+    <div class="name">${esc(mapName)}</div>
 
     <div class="section-title">Favored</div>
-    <div class="stat">${renderFactionWithIcon(map.favoredFaction)}</div>
+    <div class="stat map-favored">${renderFactionWithIcon(map.favoredFaction)}</div>
+
+    <button type="button" class="card-details-btn">Map Details</button>
   `;
 
+  div.addEventListener("click", () => openProfile(mapProfileConfig(mapName)));
   return div;
+}
+
+// ------------------------------------------------------------------ Profiles
+// Map name -> { name, games, quarters, commanders, factions, matches, ... }
+// built from every raw match, joined with the processed per-map stats.
+const maps = {};
+let quarterKeys = [];
+
+function buildMapEntities(data, processed) {
+  Object.entries(processed).forEach(([name, info]) => {
+    maps[name] = {
+      name,
+      info,
+      games: 0,
+      wins: 0, // maps have no wins; profile hides win rate (showWinRate: false)
+      quarters: {},
+      commanders: {}, // commander -> { games, wins } on this map
+      factions: info.factions, // mirror matchups already removed
+      matches: [],
+      lastActive: null,
+    };
+  });
+
+  forEachMatch(data, (match) => {
+    const m = maps[match.map];
+    if (!m) return;
+    const { cmdA, cmdB, facA, facB, aWon } = splitMatch(match);
+    const date = parseDate(match.date);
+    m.games++;
+    bump(m.quarters, quarterKeyOf(date), false);
+    bump(m.commanders, cmdA, aWon);
+    bump(m.commanders, cmdB, !aWon);
+    if (!m.lastActive || date > m.lastActive) m.lastActive = date;
+    m.matches.push({
+      date,
+      winner: aWon ? cmdA : cmdB,
+      loser: aWon ? cmdB : cmdA,
+      winFaction: aWon ? facA : facB,
+      loseFaction: aWon ? facB : facA,
+      time: match.time || "",
+    });
+  });
+
+  Object.values(maps).forEach((m) => m.matches.sort((a, b) => a.date - b.date));
+  quarterKeys = buildQuarterRange(Object.values(maps));
+}
+
+function mapProfileConfig(name) {
+  const m = maps[name];
+  const { info } = m;
+  const status = activityStatus(m.lastActive);
+  const tops = topRows(m.commanders);
+  const factionLine = sortFactions(info.factions)
+    .map(([f, r]) => `${f} ${r.wins}-${r.games - r.wins} (${formatPercent(r.winRate)})`)
+    .join(" | ");
+
+  return {
+    entity: m,
+    all: maps,
+    kindSingular: "map",
+    kindPlural: "maps",
+    filePrefix: "map",
+    showWinRate: false,
+    status,
+    quarterKeys,
+    tiles: [
+      {
+        label: "Games",
+        value: m.games,
+        sub: `${info.totalGames} without mirror matchups`,
+      },
+      { label: "Author", value: esc(info.author) },
+      { label: "Map Size", value: esc(info.mapSize) },
+      { label: "Base to Base", value: esc(info.basetoBase) },
+      { label: "Pools", value: esc(info.pools) },
+      { label: "Last Played", value: fmtDate(m.lastActive) },
+      {
+        label: "Favored Faction",
+        value: renderFactionWithIcon(info.favoredFaction),
+        wide: true,
+      },
+      {
+        label: "Most Played Commanders",
+        value: tops.length
+          ? tops.map((c) => `${esc(c.name)} (${c.games})`).join(", ")
+          : "None",
+        wide: true,
+      },
+    ],
+    lists: [
+      {
+        key: "factions",
+        title: "Faction Results",
+        itemLabel: "Faction",
+        icons: true,
+        sortable: false,
+        note: "Mirror matchups removed.",
+      },
+      { key: "commanders", title: "Commanders", itemLabel: "Commander", topN: 3, discord: true },
+    ],
+    compareColumns: [
+      { label: "Favored", value: (o) => o.info.favoredFaction },
+      { label: "Map Size", value: (o) => o.info.mapSize },
+      { label: "Last Played", value: (o) => fmtDate(o.lastActive) },
+    ],
+    summaryRows: [
+      ["Map", m.name],
+      ["Status", status.label],
+      ["Games", m.games],
+      ["Games without mirror matchups", info.totalGames],
+      ["Author", info.author],
+      ["Map Size", info.mapSize],
+      ["Base to Base", info.basetoBase],
+      ["Pools", info.pools],
+      ["Last Played", fmtDate(m.lastActive)],
+      ["Favored Faction", info.favoredFaction],
+      ["Most Played Commanders", tops.map((c) => `${c.name} (${c.games})`).join(", ") || "None"],
+    ],
+    matchSheet: {
+      headers: ["Date", "Winner", "Winner Faction", "Loser", "Loser Faction", "Time"],
+      rows: m.matches.map((x) => [
+        fmtDate(x.date),
+        x.winner,
+        x.winFaction,
+        x.loser,
+        x.loseFaction,
+        x.time,
+      ]),
+    },
+    discordLines: [
+      `Games ${m.games} | Last played ${fmtDate(m.lastActive)}`,
+      `Author ${info.author} | Size ${info.mapSize} | Base to base ${info.basetoBase} | Pools ${info.pools}`,
+      `Favored faction: ${info.favoredFaction}`,
+      factionLine,
+    ],
+  };
 }
 
 function renderCardsFromData(
@@ -180,6 +317,7 @@ async function initMaps() {
       return;
     }
 
+    buildMapEntities(data, totalMaps);
     renderCardsFromData(totalMaps, mapImages);
   } catch (err) {
     console.error(err);

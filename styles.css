@@ -14,6 +14,13 @@
         --color-text: #E8E6EE;            /* body text (14:1) */
         --color-text-muted: #B9B5C6;      /* secondary text (8.9:1) */
         --color-focus: #E0BF43;           /* keyboard focus ring */
+
+        /* The site orange, kept under its own names so pages that swap
+           --color-primary (theme-classic below) can still use it. Resolved
+           here on :root, so they always follow THEME in js/config.js. */
+        --color-brand: var(--color-primary);
+        --color-brand-light: var(--color-primary-light);
+        --color-on-brand: var(--color-on-primary);
     }
 
     /* ---- Classic theme: the original cyan/magenta look, kept on the stats
@@ -38,6 +45,14 @@
     }
     body.theme-classic .classic-button:hover {
         background-color: #a02087;
+    }
+    /* Back to Stats keeps the main site's orange. */
+    body.theme-classic .back-button {
+        background-color: var(--color-brand);
+        color: var(--color-on-brand);
+    }
+    body.theme-classic .back-button:hover {
+        background-color: var(--color-brand-light);
     }
     body.theme-classic .trn-picker select {
         border-color: #b5179e;

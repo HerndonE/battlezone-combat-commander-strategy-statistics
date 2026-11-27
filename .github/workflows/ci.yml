@@ -198,6 +198,99 @@ jobs:
                 }]
               }"
 
+      # Compare names in the new data.json against the previous commit's copy
+      # and post any first-time commander/player to Discord, with the game they
+      # appeared in and the closest existing name, to catch spelling mistakes.
+      - name: Notify Discord of new commanders/players
+        continue-on-error: true # a notification problem should never block the deploy
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          git show HEAD:data/data.json > /tmp/old_data.json 2>/dev/null || { echo "No previous data.json, skipping."; exit 0; }
+          python3 << 'EOF'
+          import difflib, json, os, urllib.request
+          from datetime import datetime, timezone
+
+          def games(data):
+            """Yield (mode, match) for every raw match, skipping processed_data."""
+            def walk(node, mode):
+              if isinstance(node, dict):
+                if 'commanders' in node and 'date' in node:
+                  yield mode, node
+                  return
+                for key, value in node.items():
+                  if key != 'processed_data':
+                    yield from walk(value, mode)
+              elif isinstance(node, list):
+                for item in node:
+                  yield from walk(item, mode)
+            for mode, block in data.items():
+              yield from walk(block, mode)
+
+          def people(match):
+            """(name, role) pairs in a match; blanks and the NA placeholder ignored."""
+            for name in str(match.get('commanders', '')).split(' vs '):
+              yield name.strip(), 'commander'
+            for team in ('teamOne', 'teamTwo'):
+              for name in match.get(team) or []:
+                yield str(name or '').strip(), 'player'
+
+          def names(data):
+            return {n for _, m in games(data) for n, _ in people(m) if n and n != 'NA'}
+
+          with open('/tmp/old_data.json') as f:
+            known = names(json.load(f))
+          with open('data/data.json') as f:
+            new_data = json.load(f)
+
+          new = {}  # name -> {roles, first game}
+          for mode, match in games(new_data):
+            for name, role in people(match):
+              if not name or name == 'NA' or name in known:
+                continue
+              entry = new.setdefault(name, {'roles': set(), 'game': f"{mode.upper()} {match.get('date', '?')} {match.get('map', '?')}"})
+              entry['roles'].add(role)
+
+          if not new:
+            print('No new commanders or players.')
+            raise SystemExit(0)
+
+          lower = {k.lower(): k for k in known}
+          lines = []
+          for name in sorted(new, key=str.lower):
+            e = new[name]
+            line = f"**{name}** ({' & '.join(sorted(e['roles']))}) - {e['game']}"
+            if name.lower() in lower:
+              line += f"\n  ⚠️ Same as **{lower[name.lower()]}** except capitalization"
+            else:
+              close = difflib.get_close_matches(name.lower(), list(lower), n=1, cutoff=0.75)
+              if close:
+                line += f"\n  Did you mean **{lower[close[0]]}**?"
+            lines.append(line)
+          print('\n'.join(lines))
+
+          description = '\n'.join(lines)
+          if len(description) > 4000:  # Discord embed description limit is 4096
+            description = description[:4000].rsplit('\n', 1)[0] + '\n…'
+
+          url = os.environ.get('DISCORD_WEBHOOK_URL')
+          if not url:
+            raise SystemExit(0)
+          payload = {'embeds': [{
+            'title': f'New Commanders/Players ({len(new)})',
+            'description': description,
+            'color': 16776960,
+            'footer': {
+              'text': 'First time these names appear. Check the spelling.',
+              'icon_url': 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png',
+            },
+            'timestamp': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+          }]}
+          req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                       headers={'Content-Type': 'application/json', 'User-Agent': 'github-actions'})
+          urllib.request.urlopen(req)
+          EOF
+
       - name: Generate js/env.js from secret
         run: |
           cat > js/env.js << 'EOF'

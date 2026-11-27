@@ -23,7 +23,7 @@ import {
 export * from "./matchData.js";
 
 /* ==========================================================================
- * Shared profile modal used by the Commanders and Players tabs.
+ * Shared profile modal used by the Commanders, Players and Maps tabs.
  *
  * A tab aggregates its own entities (each with name, games, wins, quarters,
  * matches and any number of {key: {games, wins}} buckets) and calls
@@ -52,6 +52,8 @@ modalContent.style.setProperty("--cmd-loss", LOSS_COLOR);
 
 let cfg = null; // config of the open profile
 const state = { compare: [], sort: {} };
+const hasWinRate = () => cfg.showWinRate !== false;
+const winRateChart = $("cmd-chart-winrate");
 
 /**
  * config = {
@@ -60,7 +62,8 @@ const state = { compare: [], sort: {} };
  *   lists: [{key, title, topN, icons, sortable, discord}],
  *   compareColumns: [{label, value(other, main) -> text}],
  *   summaryRows: [[label, value]], matchSheet: {headers, rows},
- *   discordLines: [string], filePrefix
+ *   discordLines: [string], filePrefix,
+ *   showWinRate (default true; false for maps, which have games but no wins)
  * }
  */
 export function openProfile(config) {
@@ -71,6 +74,7 @@ export function openProfile(config) {
   $("cmd-copy-msg").textContent = "";
 
   modal.style.display = "flex";
+  document.documentElement.classList.add("modal-open");
   modalContent.scrollTop = 0;
 
   const e = cfg.entity;
@@ -81,6 +85,7 @@ export function openProfile(config) {
   const kind = cfg.kindSingular;
   $("cmd-activity-title").textContent = `${kind[0].toUpperCase()}${kind.slice(1)} Activity`;
   $("cmd-compare-label").textContent = `Compare against up to ${MAX_COMPARE} ${cfg.kindPlural}:`;
+  winRateChart.hidden = winRateChart.previousElementSibling.hidden = !hasWinRate();
 
   renderStats();
   renderCompareControls();
@@ -91,6 +96,7 @@ export function openProfile(config) {
 
 function closeModal() {
   modal.style.display = "none";
+  document.documentElement.classList.remove("modal-open");
   hideTooltip();
 }
 
@@ -192,12 +198,13 @@ function renderActivity() {
     format: (v) => String(v),
     tooltipRow: (name, key) => {
       const d = q(name, key);
+      if (!hasWinRate()) return String(d.games);
       return d.games ? `${d.games} (${d.wins}–${d.games - d.wins})` : "0";
     },
     yLabel: "Games",
   });
 
-  renderGroupedBars($("cmd-chart-winrate"), {
+  if (hasWinRate()) renderGroupedBars(winRateChart, {
     series,
     value: (name, key) => {
       const d = q(name, key);
@@ -391,8 +398,7 @@ function renderCompareTable(series) {
       return `<tr>
         <td><i class="cmd-swatch" style="background:${s.color}"></i> ${esc(e.name)}</td>
         <td>${e.games}</td>
-        <td>${e.wins}–${e.games - e.wins}</td>
-        <td>${pct(e.wins, e.games)}%</td>
+        ${hasWinRate() ? `<td>${e.wins}–${e.games - e.wins}</td><td>${pct(e.wins, e.games)}%</td>` : ""}
         ${extra.map((c) => `<td>${esc(i === 0 && c.relative ? "—" : c.value(e, main))}</td>`).join("")}
       </tr>`;
     })
@@ -401,7 +407,7 @@ function renderCompareTable(series) {
     <div class="cmd-table-wrap">
       <table class="cmd-table">
         <thead><tr>
-          <th>Name</th><th>Games</th><th>W–L</th><th>Win %</th>
+          <th>Name</th><th>Games</th>${hasWinRate() ? "<th>W–L</th><th>Win %</th>" : ""}
           ${extra.map((c) => `<th>${esc(c.label)}</th>`).join("")}
         </tr></thead>
         <tbody>${rows}</tbody>
@@ -539,11 +545,14 @@ const wlExportRows = (bucket) =>
     +pct(r.wins, r.games),
   ]);
 
+const quarterHeaders = () => ["Quarter", ...(hasWinRate() ? WL_HEADERS : ["Games"])];
+
 function quarterRows(e) {
   return cfg.quarterKeys
     .filter((k) => e.quarters[k])
     .map((k) => {
       const q = e.quarters[k];
+      if (!hasWinRate()) return [quarterLabel(k), q.games];
       return [
         quarterLabel(k),
         q.games,
@@ -575,7 +584,7 @@ function exportExcel() {
   const e = cfg.entity;
   const wb = XLSX.utils.book_new();
   addSheet(wb, "Summary", [["Stat", "Value"], ...cfg.summaryRows]);
-  addSheet(wb, "Activity", [["Quarter", ...WL_HEADERS], ...quarterRows(e)]);
+  addSheet(wb, "Activity", [quarterHeaders(), ...quarterRows(e)]);
   cfg.lists.forEach((l) =>
     addSheet(wb, l.title, [[l.itemLabel || "Name", ...WL_HEADERS], ...wlExportRows(e[l.key])]),
   );
@@ -585,15 +594,13 @@ function exportExcel() {
   if (series.length > 1) {
     const extra = cfg.compareColumns || [];
     addSheet(wb, "Comparison", [
-      ["Name", "Games", "Wins", "Losses", "Win %", ...extra.map((c) => c.label)],
+      ["Name", "Games", ...(hasWinRate() ? ["Wins", "Losses", "Win %"] : []), ...extra.map((c) => c.label)],
       ...series.map((s, i) => {
         const o = cfg.all[s.name];
         return [
           o.name,
           o.games,
-          o.wins,
-          o.games - o.wins,
-          +pct(o.wins, o.games),
+          ...(hasWinRate() ? [o.wins, o.games - o.wins, +pct(o.wins, o.games)] : []),
           ...extra.map((c) => (i === 0 && c.relative ? "" : c.value(o, e))),
         ];
       }),
@@ -613,7 +620,7 @@ function buildClipboardText() {
     tsv(cfg.summaryRows),
     "",
     "ACTIVITY",
-    tsv([["Quarter", ...WL_HEADERS], ...quarterRows(e)]),
+    tsv([quarterHeaders(), ...quarterRows(e)]),
     ...cfg.lists.flatMap((l) => [
       "",
       l.title.toUpperCase(),

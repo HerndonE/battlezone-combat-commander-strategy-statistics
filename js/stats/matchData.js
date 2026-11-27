@@ -94,6 +94,18 @@ export const esc = (s) =>
 export const pct = (wins, games, digits = 1) =>
   games ? ((wins / games) * 100).toFixed(digits) : "0.0";
 
+// Active < 3 months since last game, Semi-Active < 6, otherwise Inactive.
+export function activityStatus(lastActive) {
+  if (!lastActive) return { label: "Inactive", class: "inactive" };
+  const now = new Date();
+  const diffMonths =
+    (now.getFullYear() - lastActive.getFullYear()) * 12 +
+    (now.getMonth() - lastActive.getMonth());
+  if (diffMonths < 3) return { label: "Active", class: "active" };
+  if (diffMonths < 6) return { label: "Semi-Active", class: "semi-active" };
+  return { label: "Inactive", class: "inactive" };
+}
+
 export const fmtDate = (d) => (d ? d.toLocaleDateString() : "Never");
 
 export function wlRows(bucket, sort = "games") {

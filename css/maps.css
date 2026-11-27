@@ -121,6 +121,15 @@
     object-fit: contain;
 }
 
+/* Favored row on map cards: same height with or without an icon
+   ("No clear favorite"), so every card's Map Details button lines up. */
+.map-favored {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* Heading above map cards */
 .total-commanders-heading {
     text-align: center;

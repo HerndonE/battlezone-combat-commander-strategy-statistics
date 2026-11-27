@@ -107,27 +107,160 @@ details div {
   }
 }
 /*
- * Match history table header, matching the tournament tables. Scoped to the
- * class rather than the bare `th` above, which is shared with other pages.
+ * Match history: one flat row per game (Leaguepedia-style). Scoped to the
+ * class rather than the bare `th`/`td` above, which are shared with other pages.
  */
-.mh-table {
+.mh-count {
+  margin: 4px 0 0;
+  font-size: 14px;
   color: #dddddd;
-  font-size: 0.92rem;
+}
+
+.mh-table {
+  margin-top: 10px;
+  color: #dddddd;
+  font-size: 1.1rem;
+  line-height: 1.4;
 }
 
 .mh-table th,
 .mh-table td {
-  padding: 9px 12px;
+  padding: 8px 10px;
   vertical-align: middle;
+  border: 1px solid #3a3a3a;
 }
 
-.mh-table th {
-  color: var(--color-primary-light);
-  font-weight: 600;
-  white-space: nowrap;
-  border-bottom: 2px solid var(--color-primary);
+/* .tabcontent sets overflow-y: auto, which traps the sticky header inside the
+   tab; the page does the scrolling here, so let the header stick to the page. */
+#matchHistory {
+  overflow: visible;
+}
+
+/* Header row: dark bar, primary-color text and underline */
+.mh-table thead th {
   background: #121212;
+  color: var(--color-primary-light);
+  border-color: #3a3a3a;
+  border-bottom: 2px solid var(--color-primary);
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
   position: sticky;
-  top: 0;
+  top: 60px; /* stay below the sticky 60px navbar (css/navbar.css) */
   z-index: 1;
+}
+
+/* Rows: plain alternating stripes */
+.mh-table tbody tr.mh-game {
+  background: #2a2a2a;
+}
+
+.mh-table tbody tr.mh-game:nth-child(even) {
+  background: #333;
+}
+
+.mh-date,
+.mh-time {
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-map {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.mh-note {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: normal;
+  font-style: italic;
+  color: #dddddd;
+  white-space: normal;
+  max-width: 200px;
+}
+
+.mh-cmd {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.mh-table .faction-icon-sm {
+  width: 28px;
+  height: 28px;
+}
+
+.mh-winner {
+  color: #f2f2f2;
+  font-weight: bold;
+}
+
+/* Winning commander in the Team columns */
+.mh-won .mh-cmd {
+  color: #f2f2f2;
+  font-weight: bold;
+}
+
+.mh-roster {
+  font-size: 1rem;
+}
+
+.mh-straggler {
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.mh-empty {
+  text-align: center;
+  padding: 24px;
+}
+
+.mh-paging {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mh-paging[hidden] {
+  display: none;
+}
+
+.mh-paging button {
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid #555;
+  background: #2a2a2a;
+  color: var(--color-primary-light);
+  border-radius: 6px;
+}
+
+.mh-paging button:hover,
+.mh-paging button:focus-visible {
+  background: var(--color-primary);
+  color: #000;
+  border-color: var(--color-primary);
+}
+
+/* Narrower screens: scroll the table sideways instead of squashing it.
+   (Only here, so the sticky header keeps working on wide screens.) */
+@media (max-width: 1100px) {
+  .mh-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mh-table {
+    min-width: 1000px;
+  }
+}
+
+@media (max-width: 600px) {
+  .controls #search {
+    flex: 1 1 100%;
+  }
 }

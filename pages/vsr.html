@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../css/footer.css">
     <link rel="stylesheet" href="../css/sections.css">
     <link id="smokeCSS" rel="stylesheet" href="../css/smoke.css">
+    <link rel="modulepreload" href="https://unpkg.com/three@0.161.0/build/three.module.min.js" crossorigin>
     <link rel="stylesheet" href="../css/content.css">
     <link rel="stylesheet" href="../css/stats-tab.css">
     <link rel="stylesheet" href="../css/graph.css">
@@ -161,10 +162,11 @@
       </div>
             <div id="matchHistory" class="tabcontent">
         <div class="controls">
-          <select id="yearFilter" disabled></select>
-          <select id="monthFilter" disabled></select>
-          <input type="text" id="search" placeholder="Search: map, winner, commander...">
-          <select id="sortOrder" title="Sort by date" autocomplete="off">
+          <select id="yearFilter" disabled aria-label="Year"></select>
+          <select id="monthFilter" disabled aria-label="Month"></select>
+          <select id="personFilter" disabled aria-label="Commander or player"></select>
+          <input type="text" id="search" placeholder="Search: map, commander, player, faction..." aria-label="Search games">
+          <select id="sortOrder" title="Sort by date" aria-label="Sort by date" autocomplete="off">
             <option value="desc" selected>Newest → Oldest</option>
             <option value="asc">Oldest → Newest</option>
           </select>
@@ -173,24 +175,28 @@
             <button id="copy-data-url-btn">&#128279; Copy Data URL</button>
           </div>
         </div>
-        <table class="mh-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Map</th>
-              <th>Commanders</th>
-              <th>Factions</th>
-              <th>Winner</th>
-              <th>Winning Faction</th>
-              <th>Time</th>
-              <th>Teams</th>
-              <!--SHOW STATS LATER
-              <th>Stats</th>
-              -->
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
+        <p id="mh-count" class="mh-count" role="status" aria-live="polite"></p>
+        <div class="mh-table-wrap">
+          <table class="mh-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Map</th>
+                <th>Commander 1</th>
+                <th>Commander 2</th>
+                <th>Winner</th>
+                <th>Team 1</th>
+                <th>Team 2</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div id="mh-paging" class="mh-paging" hidden>
+          <button type="button" id="mh-more">Show more</button>
+          <button type="button" id="mh-all">Show all games</button>
+        </div>
       </div>
     </div>
     </div>
@@ -240,6 +246,12 @@
         <header class="cmd-head">
           <span id="modalStatus" class="status"></span>
           <h2 id="modalTitle"></h2>
+          <div class="cmd-actions">
+            <button type="button" id="cmd-export-excel">&#11015; Export to Excel</button>
+            <button type="button" id="cmd-copy-text">Copy to Clipboard</button>
+            <button type="button" id="cmd-copy-discord">Copy for Discord</button>
+            <span id="cmd-copy-msg" class="cmd-copy-msg" role="status" aria-live="polite"></span>
+          </div>
         </header>
         <div id="cmd-stats" class="cmd-stats"></div>
         <section class="cmd-section">
@@ -257,12 +269,6 @@
           <div id="cmd-compare-table"></div>
         </section>
         <div id="cmd-lists"></div>
-        <div class="cmd-actions">
-          <button type="button" id="cmd-export-excel">&#11015; Export to Excel</button>
-          <button type="button" id="cmd-copy-text">Copy to Clipboard</button>
-          <button type="button" id="cmd-copy-discord">Copy for Discord</button>
-          <span id="cmd-copy-msg" class="cmd-copy-msg" role="status" aria-live="polite"></span>
-        </div>
         <div id="cmd-tooltip" class="cmd-tooltip" role="tooltip"></div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { CONFIG, MODE } from "../config.js";
 import {
+  activityStatus,
   bump,
   buildQuarterRange,
   esc,
@@ -107,16 +108,7 @@ async function loadData() {
 
 loadData();
 
-function getActivityStatus(commander) {
-  if (!commander.lastActive) return { label: "Inactive", class: "inactive" };
-  const now = new Date();
-  const diffMonths =
-    (now.getFullYear() - commander.lastActive.getFullYear()) * 12 +
-    (now.getMonth() - commander.lastActive.getMonth());
-  if (diffMonths < 3) return { label: "Active", class: "active" };
-  if (diffMonths < 6) return { label: "Semi-Active", class: "semi-active" };
-  return { label: "Inactive", class: "inactive" };
-}
+const getActivityStatus = (commander) => activityStatus(commander.lastActive);
 
 // ----------------------------------------------------------------------- Cards
 function createCard(c) {
