@@ -14480,6 +14480,145 @@
 						"SaggiSponge"
 					]
 				}
+			},
+			"11.22.26": {
+				"Quarry": {
+					"date": "11.22.26",
+					"map": "Quarry",
+					"commanders": "F9bomber vs Certified Bad Guy",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Certified Bad Guy",
+					"time": "1:09:29",
+					"teamOne": [],
+					"teamTwo": []
+				},
+				"Red Slope": {
+					"date": "11.22.26",
+					"map": "Red Slope",
+					"commanders": "F9bomber vs Certified Bad Guy",
+					"factions": "[Hadean, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "F9bomber",
+					"time": "11:22",
+					"teamOne": [],
+					"teamTwo": []
+				},
+				"Terron": {
+					"date": "11.22.26",
+					"map": "Terron",
+					"commanders": "F9bomber vs Certified Bad Guy",
+					"factions": "[Hadean, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "F9bomber",
+					"time": "22:51",
+					"teamOne": [],
+					"teamTwo": []
+				},
+				"Twin Peaks": {
+					"date": "11.22.26",
+					"map": "Twin Peaks",
+					"commanders": "DD vs DraconisMarch",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "DD",
+					"time": "19:33",
+					"teamOne": [
+						"Darkvale",
+						"VTrider",
+						"The Wanderer"
+					],
+					"teamTwo": [
+						"Sev",
+						"Judgeguns",
+						"F9bomber"
+					],
+					"teamTwoStraggler": [
+						"HappyOtter"
+					]
+				}
+			},
+			"11.23.26": {
+				"Aztec": {
+					"date": "11.23.26",
+					"map": "Aztec",
+					"commanders": "Muerte vs Monkey",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Monkey",
+					"time": "17:06",
+					"teamOne": [
+						"HappyOtter",
+						"Darkvale"
+					],
+					"teamTwo": [
+						"Nomad",
+						"F9bomber"
+					]
+				}
+			},
+			"11.27.26": {
+				"Overlook": {
+					"date": "11.27.26",
+					"map": "Overlook",
+					"commanders": "Darkvale vs Nomad",
+					"factions": "[Scion, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Nomad",
+					"time": "1:13:23",
+					"teamOne": [
+						"DraconisMarch",
+						"Vivify",
+						"Judgeguns",
+						"Econchump"
+					],
+					"teamTwo": [
+						"Bylarge",
+						"Herp McDerperson",
+						"F9mama",
+						"F9bomber"
+					]
+				},
+				"Mojave": {
+					"date": "11.27.26",
+					"map": "Mojave",
+					"commanders": "VTrider vs Econchump",
+					"factions": "[Scion, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Econchump",
+					"time": "15:45",
+					"teamOne": [
+						"Herp",
+						"Judgeguns",
+						"Nomad",
+						"F9mama"
+					],
+					"teamTwo": [
+						"Bylarge",
+						"Vivify",
+						"Darkvale",
+						"F9bomber"
+					]
+				},
+				"Terron": {
+					"date": "11.27.26",
+					"map": "Terron",
+					"commanders": "VTrider vs Econchump",
+					"factions": "[Scion, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Econchump",
+					"time": "25:25",
+					"teamOne": [
+						"Xohm",
+						"Darkvale",
+						"Nomad"
+					],
+					"teamTwo": [
+						"Vivify",
+						"Judgeguns",
+						"F9bomber"
+					]
+				}
 			}
 		}
 	}
