@@ -14619,6 +14619,57 @@
 						"F9bomber"
 					]
 				}
+			},
+			"11.28.26": {
+				"Giza": {
+					"date": "11.28.26",
+					"map": "Giza",
+					"commanders": "MAX vs M.S",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "MAX",
+					"time": "16:22",
+					"teamOne": [
+						"DD"
+					],
+					"teamTwo": [
+						"F9bomber"
+					]
+				},
+				"Jade Green": {
+					"date": "11.28.26",
+					"map": "Jade Green",
+					"commanders": "MAX vs M.S",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "MAX",
+					"time": "7:56",
+					"teamOne": [
+						"DD",
+						"Nomad"
+					],
+					"teamTwo": [
+						"F9bomber",
+						"Econchump"
+					]
+				},
+				"Iraq": {
+					"date": "11.28.26",
+					"map": "Iraq",
+					"commanders": "Nomad vs F9bomber",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "F9bomber",
+					"time": "1:09:23",
+					"teamOne": [
+						"Ultimate",
+						"M.S"
+					],
+					"teamTwo": [
+						"MAX",
+						"DD"
+					]
+				}
 			}
 		}
 	}
