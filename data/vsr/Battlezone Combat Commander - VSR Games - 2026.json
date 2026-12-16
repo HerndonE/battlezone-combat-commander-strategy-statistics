@@ -14734,8 +14734,8 @@
 					"map": "Phoenix",
 					"commanders": "DraconisMarch vs Econchump",
 					"factions": "[I.S.D.F, I.S.D.F]",
-					"winningFaction": "",
-					"winner": "",
+					"winningFaction": "I.S.D.F",
+					"winner": "Econchump",
 					"time": "7:43",
 					"teamOne": [
 						"F9bomber",
