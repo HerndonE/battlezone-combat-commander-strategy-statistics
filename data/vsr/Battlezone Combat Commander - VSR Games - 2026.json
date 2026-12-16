@@ -14671,6 +14671,119 @@
 					]
 				}
 			}
+		},
+		"December": {
+			"12.04.26": {
+				"Remnant": {
+					"date": "12.04.26",
+					"map": "Remnant",
+					"commanders": "DraconisMarch vs Econchump",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Econchump",
+					"time": "10:51",
+					"teamOne": [
+						"F9bomber",
+						"Judgeguns"
+					],
+					"teamTwo": [
+						"SaggiSponge",
+						"Darkvale"
+					]
+				},
+				"Strategy Arena": {
+					"date": "12.04.26",
+					"map": "Strategy Arena",
+					"commanders": "DraconisMarch vs Econchump",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Econchump",
+					"time": "6:51",
+					"teamOne": [
+						"Cyber",
+						"F9bomber",
+						"Darkvale"
+					],
+					"teamTwo": [
+						"SaggiSponge",
+						"VTrider",
+						"Judgeguns"
+					]
+				},
+				"Red Slope": {
+					"date": "12.04.26",
+					"map": "Red Slope",
+					"commanders": "DraconisMarch vs Econchump",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "DraconisMarch",
+					"time": "6:51",
+					"teamOne": [
+						"VTrider",
+						"F9bomber",
+						"Darkvale"
+					],
+					"teamTwo": [
+						"SaggiSponge",
+						"Cyber",
+						"Judgeguns"
+					]
+				},
+				"Phoenix": {
+					"date": "12.04.26",
+					"map": "Phoenix",
+					"commanders": "DraconisMarch vs Econchump",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "",
+					"winner": "",
+					"time": "7:43",
+					"teamOne": [
+						"F9bomber",
+						"Darkvale"
+					],
+					"teamTwo": [
+						"VTrider",
+						"Judgeguns"
+					],
+					"cameras": [
+						"SaggiSponge"
+					]
+				}
+			},
+			"12.10.26": {
+				"Egypt": {
+					"date": "12.10.26",
+					"map": "Egypt",
+					"commanders": "SaggiSponge vs Muerte",
+					"factions": "[Scion, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "11:59",
+					"teamOne": [
+						"DraconisMarch",
+						"Darkvale"
+					],
+					"teamTwo": [
+						"F9bomber"
+					]
+				},
+				"Giza": {
+					"date": "12.10.26",
+					"map": "Giza",
+					"commanders": "SaggiSponge vs Muerte",
+					"factions": "[Scion, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "1:43:13",
+					"teamOne": [
+						"DraconisMarch",
+						"Darkvale"
+					],
+					"teamTwo": [
+						"F9bomber"
+					]
+				}
+			}
 		}
 	}
 }
