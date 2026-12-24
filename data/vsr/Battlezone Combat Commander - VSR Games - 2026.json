@@ -14783,6 +14783,67 @@
 						"F9bomber"
 					]
 				}
+			},
+			"12.18.26": {
+				"Ebola": {
+					"date": "12.18.26",
+					"map": "Ebola",
+					"commanders": "Muerte vs DraconisMarch",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "DraconisMarch",
+					"time": "14:53",
+					"teamOne": [
+						"F9bomber",
+						"Darkvale",
+						"Herp McDerperson"
+					],
+					"teamTwo": [
+						"Domakus",
+						"Econchump",
+						"Judgeguns"
+					]
+				},
+				"Haven": {
+					"date": "12.18.26",
+					"map": "Haven",
+					"commanders": "Muerte vs DraconisMarch",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "29:03",
+					"teamOne": [
+						"F9bomber",
+						"Darkvale",
+						"Herp McDerperson"
+					],
+					"teamTwo": [
+						"Domakus",
+						"Econchump",
+						"Judgeguns"
+					]
+				},
+				"Terron": {
+					"date": "12.18.26",
+					"map": "Terron",
+					"commanders": "DraconisMarch vs Muerte",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Muerte",
+					"time": "1:06:36",
+					"teamOne": [
+						"loldylan2463",
+						"Judgeguns",
+						"F9bomber"
+					],
+					"teamTwo": [
+						"Darkvale",
+						"Monkey"
+					],
+					"cameras": [
+						"Nomad"
+					]
+				}
 			}
 		}
 	}
