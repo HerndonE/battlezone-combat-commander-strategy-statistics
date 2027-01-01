@@ -14844,6 +14844,273 @@
 						"Nomad"
 					]
 				}
+			},
+			"12.24.26": {
+				"Quarry 2": {
+					"date": "12.24.26",
+					"map": "Quarry 2",
+					"commanders": "F9bomber vs Zack",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "Hadean",
+					"winner": "F9bomber",
+					"time": "17:40",
+					"teamOne": [],
+					"teamTwo": []
+				},
+				"Reflex": {
+					"date": "12.24.26",
+					"map": "Reflex",
+					"commanders": "F9bomber vs Zack",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "F9bomber",
+					"time": "6:34",
+					"teamOne": [],
+					"teamTwo": []
+				},
+				"Red Slope": {
+					"date": "12.24.26",
+					"map": "Red Slope",
+					"commanders": "F9bomber vs Zack",
+					"factions": "[Scion, Scion]",
+					"winningFaction": "",
+					"winner": "",
+					"time": "23:42",
+					"teamOne": [],
+					"teamTwo": [],
+					"cameras": [
+						"M.S",
+						"Muffin"
+					]
+				},
+				"Red Slope_1": {
+					"date": "12.24.26",
+					"map": "Red Slope",
+					"commanders": "Muerte vs F9bomber",
+					"factions": "[Hadean, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "F9bomber",
+					"time": "15:02",
+					"teamOne": [
+						"M.S",
+						"Muffin"
+					],
+					"teamTwo": [
+						"Ultimate",
+						"Zack"
+					]
+				},
+				"Remnant": {
+					"date": "12.24.26",
+					"map": "Remnant",
+					"commanders": "Muerte vs F9bomber",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "8:22",
+					"teamOne": [
+						"Ultimate",
+						"Zack"
+					],
+					"teamTwo": [
+						"M.S",
+						"Muffin"
+					]
+				}
+			},
+			"12.25.26": {
+				"XMAS-Remnant": {
+					"date": "12.25.26",
+					"map": "XMAS-Remnant",
+					"commanders": "Darkvale vs SaggiSponge",
+					"factions": "[Scion, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "SaggiSponge",
+					"time": "24:47",
+					"teamOne": [
+						"F9bomber"
+					],
+					"teamTwo": [
+						"Lithium"
+					]
+				}
+			},
+			"12.26.26": {
+				"XMAS-Remnant": {
+					"date": "12.26.26",
+					"map": "XMAS-Remnant",
+					"commanders": "Darkvale vs Lithium",
+					"factions": "[Scion, Hadean]",
+					"winningFaction": "Scion",
+					"winner": "Darkvale",
+					"time": "48:03",
+					"teamOne": [
+						"Vivify",
+						"Blaedicus",
+						"soldier.68"
+					],
+					"teamTwo": [
+						"F9bomber"
+					],
+					"leavers": [
+						"blaed sit",
+						"Judgeguns",
+						"FastChip"
+					],
+					"teamTwoStraggler": [
+						"Judgeguns",
+						"FastChip"
+					]
+				}
+			},
+			"12.28.26": {
+				"Excavation": {
+					"date": "12.28.26",
+					"map": "Excavation",
+					"commanders": "F9bomber vs DraconisMarch",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "F9bomber",
+					"time": "14:09",
+					"teamOne": [
+						"soldier.68",
+						"Maverick",
+						"Vivify"
+					],
+					"teamTwo": [
+						"HappyOtter",
+						"Herp McDerperson",
+						"Lithium"
+					]
+				},
+				"Europa Night": {
+					"date": "12.28.26",
+					"map": "Europa Night",
+					"commanders": "F9bomber vs DraconisMarch",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "DraconisMarch",
+					"time": "16:48",
+					"teamOne": [
+						"soldier.68",
+						"Maverick"
+					],
+					"teamTwo": [
+						"Vivify",
+						"Lithium"
+					]
+				},
+				"Barren": {
+					"date": "12.28.26",
+					"map": "Barren",
+					"commanders": "Lithium vs DraconisMarch",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "DraconisMarch",
+					"time": "15:22",
+					"teamOne": [
+						"soldier.68",
+						"F9bomber"
+					],
+					"teamTwo": [
+						"Vivify",
+						"DD"
+					]
+				},
+				"Barren_1": {
+					"date": "12.28.26",
+					"map": "Barren",
+					"commanders": "Lithium vs DraconisMarch",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "DraconisMarch",
+					"time": "13:39",
+					"teamOne": [
+						"DD",
+						"Vivify"
+					],
+					"teamTwo": [
+						"soldier.68",
+						"F9bomber"
+					]
+				},
+				"Ebola": {
+					"date": "12.28.26",
+					"map": "Ebola",
+					"commanders": "Lithium vs DraconisMarch",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "DraconisMarch",
+					"time": "16:08",
+					"teamOne": [
+						"DD",
+						"F9bomber"
+					],
+					"teamTwo": [
+						"soldier.68",
+						"Judgeguns",
+						"Vivify"
+					]
+				},
+				"Giza": {
+					"date": "12.28.26",
+					"map": "Giza",
+					"commanders": "Muerte vs DraconisMarch",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Muerte",
+					"time": "16:47",
+					"teamOne": [
+						"DD",
+						"Judgeguns",
+						"Vivify",
+						"Certified Bad Guy"
+					],
+					"teamTwo": [
+						"F9bomber",
+						"VTrider",
+						"soldier.68",
+						"Blaedicus"
+					]
+				},
+				"Forgotten": {
+					"date": "12.28.26",
+					"map": "Forgotten",
+					"commanders": "Muerte vs DraconisMarch",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "9:09",
+					"teamOne": [
+						"soldier.68",
+						"Vivify",
+						"Certified Bad Guy"
+					],
+					"teamTwo": [
+						"F9bomber",
+						"VTrider",
+						"Judgeguns"
+					]
+				},
+				"Echelon": {
+					"date": "12.28.26",
+					"map": "Echelon",
+					"commanders": "Muerte vs Certified Bad Guy",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Certified Bad Guy",
+					"time": "12:31",
+					"teamOne": [
+						"F9bomber",
+						"DraconisMarch",
+						"Judgeguns"
+					],
+					"teamTwo": [
+						"Vivify",
+						"VTrider",
+						"soldier.68"
+					]
+				}
 			}
 		}
 	}
