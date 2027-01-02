@@ -1,0 +1,204 @@
+{
+	"year": "2027",
+	"month": {
+		"January": {
+			"01.01.27": {
+				"Iraq": {
+					"date": "01.01.27",
+					"map": "Iraq",
+					"commanders": "Domakus vs Zack",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Domakus",
+					"time": "11:49",
+					"teamOne": [
+						"Judgeguns",
+						"MAX"
+					],
+					"teamTwo": [
+						"M.S",
+						"soldier.68",
+						"F9bomber"
+					]
+				},
+				"Red Slope": {
+					"date": "01.01.27",
+					"map": "Red Slope",
+					"commanders": "Domakus vs Zack",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Zack",
+					"time": "15:51",
+					"teamOne": [
+						"F9bomber",
+						"soldier.68"
+					],
+					"teamTwo": [
+						"M.S",
+						"Judgeguns",
+						"MAX"
+					]
+				},
+				"Haven": {
+					"date": "01.01.27",
+					"map": "Haven",
+					"commanders": "F9bomber vs Zack",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "Hadean",
+					"winner": "F9bomber",
+					"time": "12:45",
+					"teamOne": [
+						"Muffin",
+						"Judgeguns",
+						"Domakus"
+					],
+					"teamTwo": [
+						"M.S",
+						"MAX",
+						"soldier.68"
+					]
+				},
+				"Giza": {
+					"date": "01.01.27",
+					"map": "Giza",
+					"commanders": "Muffin vs Zack",
+					"factions": "[Hadean, I.S.D.F]",
+					"winningFaction": "Hadean",
+					"winner": "Muffin",
+					"time": "12:52",
+					"teamOne": [
+						"MAX",
+						"soldier.68",
+						"M.S"
+					],
+					"teamTwo": [
+						"Domakus",
+						"F9bomber",
+						"Judgeguns"
+					]
+				},
+				"Echelon": {
+					"date": "01.01.27",
+					"map": "Echelon",
+					"commanders": "MAX vs Zack",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "MAX",
+					"time": "19:47",
+					"teamOne": [
+						"Muffin",
+						"soldier.68",
+						"M.S"
+					],
+					"teamTwo": [
+						"Domakus",
+						"F9bomber",
+						"Judgeguns"
+					]
+				},
+				"Overlook": {
+					"date": "01.01.27",
+					"map": "Overlook",
+					"commanders": "Monkey vs Muerte",
+					"factions": "[I.S.D.F, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "16:38",
+					"teamOne": [
+						"Ultimate",
+						"Zack",
+						"F9mama"
+					],
+					"teamTwo": [
+						"DraconisMarch",
+						"Darkvale",
+						"F9bomber"
+					]
+				},
+				"Throbbing Gristle": {
+					"date": "01.01.27",
+					"map": "Throbbing Gristle",
+					"commanders": "Monkey vs Muerte",
+					"factions": "[I.S.D.F, Hadean]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Monkey",
+					"time": "16:18",
+					"teamOne": [
+						"Ultimate",
+						"Zack",
+						"SaggiSponge"
+					],
+					"teamTwo": [
+						"DraconisMarch",
+						"Darkvale",
+						"F9bomber",
+						"F9mama"
+					]
+				},
+				"Throbbing Gristle_1": {
+					"date": "01.01.27",
+					"map": "Throbbing Gristle",
+					"commanders": "Monkey vs Muerte",
+					"factions": "[I.S.D.F, I.S.D.F]",
+					"winningFaction": "I.S.D.F",
+					"winner": "Muerte",
+					"time": "7:40",
+					"teamOne": [
+						"Ultimate",
+						"Zack",
+						"Darkvale"
+					],
+					"teamTwo": [
+						"DraconisMarch",
+						"SaggiSponge",
+						"F9bomber"
+					],
+					"cameras": [
+						"Domakus",
+						"F9mama"
+					]
+				},
+				"Vegan": {
+					"date": "01.01.27",
+					"map": "Vegan",
+					"commanders": "Zack vs Muerte",
+					"factions": "[Hadean, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "6:40",
+					"teamOne": [
+						"DraconisMarch",
+						"Sev",
+						"Darkvale",
+						"F9bomber"
+					],
+					"teamTwo": [
+						"Ultimate",
+						"Domakus",
+						"SaggiSponge",
+						"F9mama"
+					]
+				},
+				"Excavation": {
+					"date": "01.01.27",
+					"map": "Excavation",
+					"commanders": "DraconisMarch vs Muerte",
+					"factions": "[I.S.D.F, Hadean]",
+					"winningFaction": "Hadean",
+					"winner": "Muerte",
+					"time": "11:18",
+					"teamOne": [
+						"Domakus",
+						"F9bomber",
+						"F9mama"
+					],
+					"teamTwo": [
+						"Ultimate",
+						"Herp McDerperson",
+						"Darkvale"
+					]
+				}
+			}
+		}
+	}
+}
