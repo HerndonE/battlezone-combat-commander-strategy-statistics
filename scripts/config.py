@@ -19,6 +19,7 @@ vsr_files = [
     ('data/vsr/Battlezone Combat Commander - VSR Games - 2024.json', 2024),
     ('data/vsr/Battlezone Combat Commander - VSR Games - 2025.json', 2025),
     ('data/vsr/Battlezone Combat Commander - VSR Games - 2026.json', 2026),
+	('data/vsr/Battlezone Combat Commander - VSR Games - 2027.json', 2027)
 ]
 
 stock_files = [
